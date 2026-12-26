@@ -413,10 +413,25 @@ const form = (label, kids, act) => {
   } }, kids, error, go);
 };
 let installEvent;
-addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; $('install')?.replaceWith(installHint()); });
-const installHint = () => standalone ? '' : h('div', { id: 'install' },
-  installEvent ? button('Add to home screen', () => installEvent.prompt(), { className: 'secondary' })
-    : h('p', { className: 'hint' }, isApple ? 'Add this to your home screen first: tap Share, then Add to Home Screen. Open it from there before you begin, because the two keep separate notebooks.' : 'To keep it on your home screen, open the browser menu and choose Install app or Add to Home screen.'));
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; });
+addEventListener('appinstalled', () => { $('install')?.remove(); if ($('homesheet')) closeSheet(); toast('Added. Open it from your home screen from now on.'); });
+/** Android can add the app from a button. Apple gives web pages no way to do that, so there the button shows the steps. */
+const addHome = async () => {
+  const offer = installEvent;
+  if (!offer) return homeSheet(true);
+  installEvent = null; // each offer works once; the browser sends a new one if it was turned down
+  if ($('homesheet')) closeSheet();
+  await offer.prompt();
+};
+const homeSheet = (steps = isApple) => {
+  const list = isApple ? ['Tap Share, the square with an arrow pointing up. If you don’t see it, tap the three dots (•••) first.', 'Scroll down and tap Add to Home Screen, then Add.', 'Close this page and open Notebook from its new icon.']
+    : ['Open your browser’s menu, usually three dots or lines.', 'Tap Install app or Add to Home screen.', 'Open Notebook from its new icon.'];
+  openSheet(h('h2', { id: 'homesheet' }, 'Add to home screen'),
+    steps ? h('ol', { className: 'steps' }, list.map((x) => h('li', {}, x))) : h('p', {}, 'Keep Notebook one tap away, and use it full screen like any other app.'),
+    isApple ? h('p', { className: 'hint' }, unlocked ? 'The home screen copy starts empty. Save an encrypted backup under Copies first, then restore it there.' : 'Do this before you choose a passcode, because Safari and the home screen keep separate notebooks.') : '',
+    ...(steps ? [button('Got it', closeSheet, { className: 'primary' })] : [button('Add to home screen', addHome, { className: 'primary' }), button('Not now', closeSheet, { className: 'quiet' })]));
+};
+const installHint = () => standalone ? '' : h('div', { id: 'install' }, button('Add to home screen', addHome, { className: 'secondary' }));
 
 const showLock = (exists) => {
   document.body.className = 'locked';
@@ -436,10 +451,11 @@ const showLock = (exists) => {
       } else await vault.unlock(pass.value);
       const easy = vault.weakness(pass.value);
       await enter();
+      if (!exists && !standalone && !isApple) homeSheet();
       if (easy) toast('Your passcode is easy to guess. Choose a stronger one in Settings, under Privacy.');
     }),
     exists ? button('Forgot passcode', eraseAll, { className: 'quiet' }) : ''));
-  if (exists) pass.focus();
+  if (exists) pass.focus(); else if (isApple && !standalone) homeSheet(); // before the passcode: a notebook made in Safari stays in Safari
 };
 const eraseAll = async () => {
   if (!confirm('Without the passcode your conversations cannot be opened by anyone. Erase everything on this phone and start again? This cannot be undone.')) return;

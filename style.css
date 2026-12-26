@@ -241,6 +241,7 @@ button.card { width: 100%; padding-inline: 0; font-weight: 400; text-align: left
 #sheet { width: min(100%, 520px); max-width: none; max-height: 88dvh; margin: auto auto 0; padding: 20px var(--pad) calc(20px + env(safe-area-inset-bottom)); border: 0; border-radius: 14px 14px 0 0; background: var(--paper); color: var(--ink); overflow: auto; }
 #sheet[open] { display: grid; gap: 12px; animation: rise .22s var(--ease); }
 #sheet::backdrop { background: rgb(0 0 0 / .5); }
+.steps { padding-left: 1.4em; display: grid; gap: 8px; } .steps li::marker { font-weight: 600; }
 @keyframes rise { from { transform: translateY(30px); } }
 #toast { position: fixed; z-index: 3; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(92vw, 480px); padding: 11px 15px; border-radius: var(--r); background: var(--ink); color: var(--paper); box-shadow: 0 4px 14px rgb(0 0 0 / .3); }
 #toast:empty { display: none; }
