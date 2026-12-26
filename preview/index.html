@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook preview</title>
+<style>
+:root { --default: "Avenir Next", "Segoe UI", Roboto, system-ui, sans-serif; --ink: #14181e; --soft: #4a5461; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 28px clamp(16px, 4vw, 48px) 48px; background: #e3e6ea; color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+h1, h2, p { margin: 0; } h1 { font-size: 1.5rem; } h2 { font-size: 1.125rem; margin-top: 36px; }
+p { max-width: 68ch; color: var(--soft); }
+#note { font-weight: 600; color: var(--ink); } #note:empty { display: none; }
+.try { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+button { font: inherit; color: inherit; background: #fff; border: 1px solid #707a87; border-radius: 3px; min-height: 44px; padding: 8px 14px; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; } button:focus-visible { outline: 3px solid #3f4954; outline-offset: 2px; }
+.phones { display: flex; gap: 28px; overflow-x: auto; padding: 14px 4px 24px; }
+figure { margin: 0; flex: none; } figcaption { margin-bottom: 8px; font-weight: 600; }
+iframe { display: block; width: 390px; height: 800px; border: 10px solid #14181e; border-radius: 40px; background: #3f4954; box-shadow: 0 10px 24px rgb(20 24 30 / .28); }
+#fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 12px; margin-top: 12px; }
+.font { display: grid; gap: 6px; text-align: left; padding: 16px; align-content: start; }
+.font strong { font-size: 1.375rem; line-height: 1.2; } .font span { font-size: 1.125rem; } .font small { color: var(--soft); font-size: .875rem; }
+.font[aria-pressed=true], .try [aria-pressed=true] { box-shadow: 0 0 0 3px #3f4954; }
+</style></head><body>
+<h1>Notebook preview</h1>
+<p>These are three copies of the real app. Tap, type and scroll in any of them. The people and conversations are invented, and reloading this page resets them.</p>
+<p id="note" role="status">Opening the notebooks</p>
+<h2>Layout style</h2>
+<div class="try"><button disabled data-style="boardroom" aria-pressed="true">Boardroom</button><button disabled data-style="ledger" aria-pressed="false">Ledger</button><button disabled data-style="briefing" aria-pressed="false">Briefing</button><button disabled data-style="chrono" aria-pressed="false">Chronograph</button><button disabled data-style="planner" aria-pressed="false">Planner</button></div>
+<h2>Speakers, in the middle phone</h2>
+<div class="try"><button disabled data-go="#/c/preview-0">Everyone recognized</button><button disabled data-go="#/c/preview-1">Someone to name</button><button disabled data-go="#/folders">Folders</button><button disabled data-go="#/voices">Saved voices</button></div>
+<h2>Light or dark, in all three phones</h2>
+<div class="try"><button disabled data-mode="Light">Light</button><button disabled data-mode="Dark">Dark</button></div>
+<h2>Try a search, in the left phone</h2>
+<div class="try"><button disabled data-q="deposit">deposit</button><button disabled data-q="Priya">Priya</button><button disabled data-q="December 9">December 9</button><button disabled data-q="3:20 pm">3:20 pm</button><button disabled data-q="strike it">strike it</button><button disabled data-q="">Clear</button></div>
+<div class="phones">
+  <figure><figcaption>Notebook</figcaption><iframe title="Notebook, light"></iframe></figure>
+  <figure><figcaption>One conversation</figcaption><iframe title="A conversation, light"></iframe></figure>
+  <figure><figcaption>Calendar, a day with 14 recordings</figcaption><iframe title="Calendar"></iframe></figure>
+</div>
+<h2>Try a font</h2>
+<p>Pick one to change titles and transcripts in all three phones.</p>
+<div id="fonts"></div>
+<script type="module" src="preview.js"></script>
+</body></html>
